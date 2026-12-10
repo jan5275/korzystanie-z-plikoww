@@ -22,21 +22,21 @@ catch (FormatException ex)
     Console.WriteLine(ex.Message);
 }
 
-Pracownik Robol1 = new Pracownik
+Pracownik Pracownik1 = new Pracownik
 {
     Wiek = 30,
     Staz = 5,
     Zawod = "Programista",
     Pensja = 12500.50
 };
-Pracownik Robol2 = new Pracownik
+Pracownik Pracownik2 = new Pracownik
 {
     Wiek = 34,
     Staz = 4,
     Zawod = "Informatyk",
     Pensja = 125000.50
 };
-Pracownik Robol3 = new Pracownik
+Pracownik Pracownik3 = new Pracownik
 {
     Wiek = 56,
     Staz = 26,
@@ -44,22 +44,22 @@ Pracownik Robol3 = new Pracownik
     Pensja = 3000
 };
 
-List<Pracownik> robole = [Robol1, Robol2, Robol3];
-Pracownik Robol4 = new(93, 34, "Nauczyciel", 7380.67);
-robole.Add(Robol4);
+List<Pracownik> pracownicy = [Pracownik1, Pracownik2, Pracownik3];
+Pracownik Pracownik4 = new(93, 34, "Nauczyciel", 7380.67);
+pracownicy.Add(Pracownik4);
 
-string json_lista = JsonSerializer.Serialize(robole);
-File.WriteAllText("robole.json", json_lista);
+string json_lista = JsonSerializer.Serialize(pracownicy);
+File.WriteAllText("pracownicy.json", json_lista);
 Console.WriteLine("serializacja zakonczona");
 
-string json_fromlista = File.ReadAllText("robole.json");
-List<Pracownik> zapisani_robole = JsonSerializer.Deserialize<List<Pracownik>>(json_fromlista)!;
+string json_fromlista = File.ReadAllText("pracownicy.json");
+List<Pracownik> zapisani_pracownicy = JsonSerializer.Deserialize<List<Pracownik>>(json_fromlista)!;
 Console.WriteLine("deserializacja ukonczona");
 
 Console.WriteLine("update");
-zapisani_robole[0].Wiek = 33;
-File.WriteAllText("robole.json", JsonSerializer.Serialize(zapisani_robole));
+zapisani_pracownicy[0].Wiek = 33;
+File.WriteAllText("pracownicy.json", JsonSerializer.Serialize(zapisani_pracownicy));
 
 Console.WriteLine("delete");
-zapisani_robole.RemoveAt(1);
-File.WriteAllText("robole.json", JsonSerializer.Serialize(zapisani_robole));
+zapisani_pracownicy.RemoveAt(1);
+File.WriteAllText("pracownicy.json", JsonSerializer.Serialize(zapisani_pracownicy));
